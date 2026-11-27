@@ -488,13 +488,13 @@ html.nocursor a,html.nocursor button{cursor:pointer}
 /* ---------- log (activity) ---------- */
 .log-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
 .log-head p{max-width:40ch;color:var(--text2);font-size:17px}
-.log-chart{display:grid;grid-template-columns:repeat(39,1fr);gap:clamp(4px,1vw,14px);align-items:end;height:340px;border-bottom:1px solid var(--line);position:relative}
+.log-chart{display:grid;grid-template-columns:repeat(45,1fr);gap:clamp(4px,1vw,14px);align-items:end;height:340px;border-bottom:1px solid var(--line);position:relative}
 .log-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;cursor:default}
 .log-bar{border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--acc),rgba(138,107,255,.65));transform-origin:bottom;position:relative;min-height:4px;transition:filter .3s}
 .log-bar.zero{background:var(--tint2)}
 .log-col:hover .log-bar,.log-col.tap .log-bar{filter:brightness(1.25)}
 .log-bar em{position:absolute;top:-28px;left:0;right:0;text-align:center;font:500 14px/1 var(--mono);font-style:normal;color:var(--fg)}
-.log-days{display:grid;grid-template-columns:repeat(39,1fr);gap:clamp(4px,1vw,14px);margin-top:12px;font:400 11px/1.3 var(--mono);color:var(--mute);text-align:center;text-transform:uppercase}
+.log-days{display:grid;grid-template-columns:repeat(45,1fr);gap:clamp(4px,1vw,14px);margin-top:12px;font:400 11px/1.3 var(--mono);color:var(--mute);text-align:center;text-transform:uppercase}
 .log-days b{font-weight:400}
 .log-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,8px);width:max-content;max-width:min(260px,80vw);padding:16px;border-radius:14px;background:var(--fg);color:var(--on-fg);font-size:13px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);z-index:5;box-shadow:var(--shadow)}
 .log-tip b{display:block;font:700 15px/1.2 var(--display);margin-bottom:6px}
@@ -883,9 +883,9 @@ footer a{color:var(--fg)}
 
   <!-- STATS -->
   <div class="stats" data-morph="1" data-gx="0">
-    <div class="stat"><div class="stat-num"><span class="count" data-to="9">0</span></div><p>Büyük proje, beş farklı alanda</p></div>
+    <div class="stat"><div class="stat-num"><span class="count" data-to="14">0</span></div><p>Büyük proje, beş farklı alanda</p></div>
     <div class="stat"><div class="stat-num"><span class="count" data-to="48">0</span><sup>+</sup></div><p>Yayınlanmış sürüm</p></div>
-    <div class="stat"><div class="stat-num"><span class="count" data-to="39">0</span></div><p>Günde çıkan tüm bu iş</p></div>
+    <div class="stat"><div class="stat-num"><span class="count" data-to="45">0</span></div><p>Günde çıkan tüm bu iş</p></div>
     <div class="stat"><div class="stat-num"><span class="count" data-to="16">0</span></div><p>Tek bir oyuna gelen güncelleme</p></div>
   </div>
 
@@ -899,7 +899,7 @@ footer a{color:var(--fg)}
       <p class="fade-up">Hepsi en güncel sürümüyle. Tarayıcı oyunları doğrudan sitede açılır; mod ve masaüstü uygulaması için kurulum adımları ve indirme bağlantısı var.</p>
     </div>
     <div class="projects-pin">
-      <div class="proj-bar"><span><b id="projIdx">01</b>/ 09 proje</span><span class="proj-hint">Kaydır → keşfet</span></div>
+      <div class="proj-bar"><span><b id="projIdx">01</b>/ 14 proje</span><span class="proj-hint">Kaydır → keşfet</span></div>
       <div class="proj-track" id="projTrack"></div>
       <div class="proj-progress"><i></i></div>
       <div class="proj-dots" id="projDots" aria-hidden="true"></div>
@@ -911,9 +911,9 @@ footer a{color:var(--fg)}
     <div class="log-head">
       <div>
         <div class="eyebrow">Üretim Günlüğü — 03</div>
-        <h2 class="h2 split-lines">39 Gün, <em>116</em><br>Çıkış</h2>
+        <h2 class="h2 split-lines">45 Gün, <em>124</em><br>Çıkış</h2>
       </div>
-      <p class="fade-up">Bu portfolyodaki her şey 14 Ekim – 21 Kasım arasında ortaya çıktı. Her çubuk bir gün; üzerine gel, o gün neyin yayınlandığını gör.</p>
+      <p class="fade-up">Bu portfolyodaki her şey 14 Ekim – 27 Kasım arasında ortaya çıktı. Her çubuk bir gün; üzerine gel, o gün neyin yayınlandığını gör.</p>
     </div>
     <div class="log-chart" id="logChart"></div>
     <div class="log-days" id="logDays"></div>
@@ -984,7 +984,8 @@ footer a{color:var(--fg)}
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 19 · 19 Kasım</div><h4>Aetheria, Yeniden</h4><p>Aetheria baştan yazıldı: on bir mini oyun, eğlence araçları, seçimli hikâyeler, bir müzik stüdyosu ve zen modu. Sıkılmak artık gerçekten yasak.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 20 · 20 Kasım</div><h4>Skin Stealer 7.5</h4><p>Üç gizli son: Pembe Ev'in perdesinin ardı, Kat 11'deki boş şehir ve merdivenin dibi. Seviye 94'ün çukurundan düşülen rüyalar ve her yaratığın tek vuruşta öldürdüğü seviyeler.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 21 · 20 Kasım</div><h4>Aero Drift'te Birlikte</h4><p>Aero Drift artık yalnız gezilmiyor: arkadaşlarınla aynı çayırlarda süzül, gökkuşağı raylarında kay, Melodi Taşları'nda birlikte nota çal.</p></div></div>
-      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 22 · 21 Kasım — Şimdi</div><h4>Portal Silahı 8</h4><p>Portal Silahı yeni bir güncellemeyle döndü: on yeni evren, Mega Tohum avı ve arkadaşlarla çoklu evren. Skin Stealer'ın Pembe Ev'ine de bakınca donan bir Uzun Gölge taşındı. Ve hikâye devam ediyor…</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 22 · 21 Kasım</div><h4>Portal Silahı 8</h4><p>Portal Silahı yeni bir güncellemeyle döndü: on yeni evren, Mega Tohum avı ve arkadaşlarla çoklu evren. Skin Stealer'ın Pembe Ev'ine de bakınca donan bir Uzun Gölge taşındı.</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 23 · 22–26 Kasım — Şimdi</div><h4>Telefona ve Masaüstüne</h4><p>Bir haftada beş yeni proje: Superliminal modu, oyun altyazılarını Türkçeye çeviren gatitles ve ilk Android uygulamalarım Emo, Klima Kontrol ve Instalerry. Ve hikâye devam ediyor…</p></div></div>
     </div>
   </section>
 
@@ -1180,6 +1181,69 @@ footer a{color:var(--fg)}
           </div>
         </div>
       </div>
+      <div class="install" id="pl-superliminal">
+        <h3>Superliminal'i kur</h3>
+        <p>Superliminal oyunundaki zorunlu perspektif fiziğini Minecraft'a getiren mod. Bir bloğu ya da eşyayı tut, uzağa bakınca dev, yakına bakınca minik olsun; üstüne çık, üst üste diz, köprü kur. Kendi küpleri, rampaları, satranç piyonu, zar, trafik konisi ve EXIT kemeriyle geliyor.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>Forge'u kur</h4><p>Minecraft <code>1.20.1</code> için Forge yükleyicisini indir ve "Install client" ile kur.</p></div>
+          <div class="step"><b>02</b><h4>Modu ekle</h4><p><code>superliminal-1.1.0.jar</code> dosyasını <code>.minecraft/mods</code> klasörüne koy.</p></div>
+          <div class="step"><b>03</b><h4>P'ye bas</h4><p>Forge profiliyle oyuna gir, <code>P</code> ile Superliminal modunu aç. Tıkla tut, tekerlekle büyüt küçült.</p></div>
+        </div>
+        <div class="cmds"><span>Sol tık: tut / bırak</span><span>Tekerlek: ölçekle</span><span>R: 90° döndür</span><span>V: havada sabitle</span><span>Shift + bırak: bloğa geri dön</span></div>
+        <div class="install-actions"><a class="btn solid" href="projeler/superliminal/superliminal-1.1.0.jar" download data-cursor="link"><span>.jar indir · 260 KB</span></a>
+        <a class="btn" href="https://github.com/Tyrstana/Tyrstana.github.io/releases/tag/superliminal-v1.1.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Minecraft 1.20.1 · Forge 47.3+ · Çok oyunculu sunucularda hem sunucuda hem oyuncularda kurulu olmalı.</p>
+      </div>
+      <div class="install" id="pl-gatitles">
+        <h3>gatitles'ı çalıştır</h3>
+        <p>Oyunlardaki İngilizce altyazıları gerçek zamanlı okuyup Türkçeye çeviren ve orijinalin üstüne yazan Windows uygulaması. Windows'un kendi OCR'ını kullanır; oyuna hiçbir şey enjekte etmediği için hile korumalı oyunlarda da güvenle çalışır. Yaklaşık 20–35 MB RAM, %0 GPU.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>İndir</h4><p><code>gatitles.exe</code> yalnızca 180 KB; kurulum gerekmez.</p></div>
+          <div class="step"><b>02</b><h4>Bölgeyi seç</h4><p>Oyunu pencereli ya da çerçevesiz tam ekran aç, <code>F9</code> ile altyazının çıktığı alanı seç.</p></div>
+          <div class="step"><b>03</b><h4>F8 ile başlat</h4><p>Türkçe altyazı orijinalin üstünde belirir. Yazı tipi, renk, kutu ve altı animasyonla görünümü değiştirebilirsin.</p></div>
+        </div>
+        <div class="cmds"><span>F8: başlat / durdur</span><span>F9: bölge seç</span><span>F7: gizle / göster</span><span>F6: konumu sürükle</span><span>F10: anlık tara</span></div>
+        <div class="install-actions"><a class="btn solid" href="projeler/gatitles/gatitles.exe" download data-cursor="link"><span>gatitles.exe indir · 180 KB</span></a>
+        <a class="btn" href="https://github.com/Tyrstana/Tyrstana.github.io/releases/tag/gatitles-v1" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Windows 10 / 11 · Çeviri: Google Çeviri (anahtarsız), DeepL ya da yapay zeka modelleri · Oyun sözlüğü ve oyun profilleri.</p>
+      </div>
+      <div class="install" id="pl-emo">
+        <h3>Emo'yu kur</h3>
+        <p>Android için Türkçe sesli mesaj asistanı. "WhatsApp'tan Ahmet'e akşam geliyorum yaz" de; Emo sohbeti açar, mesajı yazar, gönderir ve ana ekrana döner. Türkçe ekleri ve takma adları anlar; kişiler ve geçmiş yalnızca telefonda tutulur.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>APK'yı kur</h4><p><code>Emo.apk</code> dosyasını telefona indir ve kur (bilinmeyen kaynaklara izin vermen gerekebilir).</p></div>
+          <div class="step"><b>02</b><h4>Kişileri ekle</h4><p>Kişiler sekmesinden numara ya da Instagram kullanıcı adıyla kişilerini ekle.</p></div>
+          <div class="step"><b>03</b><h4>İzinleri ver</h4><p>Mikrofon iznini ver, Erişilebilirlik'ten "Emo Mesaj Otomasyonu"nu aç; istersen Emo'yu varsayılan asistan yap.</p></div>
+        </div>
+        <div class="cmds"><span>whatsapp'tan ahmet'e merhaba yaz</span><span>instagram'dan ayşe'ye görüşürüz gönder</span><span>anneme geliyorum mesajı at</span></div>
+        <div class="install-actions"><a class="btn solid" href="projeler/emo/Emo.apk" download data-cursor="link"><span>Emo.apk indir · 2,8 MB</span></a>
+        <a class="btn" href="https://github.com/Tyrstana/Tyrstana.github.io/releases/tag/emo-v1" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Android · Güç tuşuna basılı tutarak, Hızlı Ayarlar karesinden, widget'tan ya da isteğe bağlı "Hey Emo" ile açılır.</p>
+      </div>
+      <div class="install" id="pl-klima">
+        <h3>Klima Kontrol'ü kur</h3>
+        <p>Mitsubishi Electric MSZ-AP25VG klima için yazdığım Android kumanda uygulaması. Bütün modlar, 0,5 °C hassasiyet, beş fan kademesi, panjurlar, Econo Cool, gece modu ve haftalık program. Gerçek 144 bitlik Mitsubishi IR protokolüyle çalışır.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>APK'yı kur</h4><p><code>Klima-Kontrol-v4.0.apk</code> dosyasını telefona indir ve kur.</p></div>
+          <div class="step"><b>02</b><h4>Bağlantıyı seç</h4><p>Telefonunda IR verici varsa doğrudan gönderir; yoksa ESP8266 NodeMCU + KY-005 Wi-Fi köprüsünü kullan ya da simülasyonda dene.</p></div>
+          <div class="step"><b>03</b><h4>Köprüyü yükle</h4><p>Wi-Fi köprüsü için Sürüm sayfasındaki <code>firmware</code> zip'ini Arduino IDE ile NodeMCU'ya yükle; kurulum rehberi içinde.</p></div>
+        </div>
+        <div class="install-actions"><a class="btn solid" href="projeler/klima-kontrol/Klima-Kontrol-v4.0.apk" download data-cursor="link"><span>APK indir · 1,5 MB</span></a>
+        <a class="btn" href="https://github.com/Tyrstana/Tyrstana.github.io/releases/tag/klima-kontrol-v4.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ve firmware ↗</span></a></div>
+        <p class="install-note">Android · Kotlin + Jetpack Compose · IR blaster, ESP8266 Wi-Fi köprüsü (mDNS ile otomatik bulunur) ya da donanımsız simülasyon.</p>
+      </div>
+      <div class="install" id="pl-instalerry">
+        <h3>Instalerry'yi kur</h3>
+        <p>Telefonundaki videoları Reels gibi izlemeni sağlayan Android uygulaması. Galerin dikey bir akışa dönüşür: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Albüm, süre ve sıralama filtreleri var; karıştırabilirsin.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>APK'yı kur</h4><p><code>Instalerry.apk</code> dosyasını telefona indir ve kur.</p></div>
+          <div class="step"><b>02</b><h4>İzin ver</h4><p>Videolarını gösterebilmesi için galeri iznini ver; istersen yalnızca seçtiğin albümleri paylaş.</p></div>
+          <div class="step"><b>03</b><h4>Kaydır</h4><p>Albüm seç, karıştır ya da beğendiklerini ayrı bir listede topla.</p></div>
+        </div>
+        <div class="install-actions"><a class="btn solid" href="projeler/instalerry/Instalerry.apk" download data-cursor="link"><span>Instalerry.apk indir · 14 MB</span></a>
+        <a class="btn" href="https://github.com/Tyrstana/Tyrstana.github.io/releases/tag/instalerry-v1" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Android · Kotlin + Jetpack Compose · Media3 ExoPlayer · İnternet gerekmez, videolar telefondan çıkmaz.</p>
+      </div>
       <div class="install" id="plApp">
         <h3>Pardux'u kur</h3>
         <p>Alt+Space ile açılan, Türkçe komut anlayan Windows asistanı. Ekranın üstünde dinamik ada olarak yaşar; müzik, hatırlatıcı, hava durumu, döviz, mesaj ve “Hey Pardux” sesli komutları. Ses tanıma ve sesli yanıt tamamen çevrimdışı çalışır.</p>
@@ -1218,12 +1282,27 @@ const EMAIL = 'yalcinemir234@gmail.com';
    PROJECT DATA — files live in ./projeler so the folder works anywhere
    ====================================================== */
 const PROJECTS = [
-  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','On iki kabus ve üç gizli son','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.0.0', draw:'mc', mod:true, isNew:true,
+  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','On iki kabus ve üç gizli son','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.0.0', draw:'mc', mod:true,
     desc:'Escape the Backrooms\'taki Deri Hırsızı\'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on iki kabus, bir final savaşı, görevli Backrooms seviyeleri ve üç gizli son.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/skin-stealer/skinstealer-8.0.0.jar' },
   { title:'ZENİT', accent:'#3ef6ff', plat:'PC', feats:['Duvar koşusu ve kayma','Sekiz bölüm, hayalet koşu','8 kişilik çevrim içi yarış'], cat:'3D Parkur Oyunu', ver:'Sürüm 1', draw:'zenit',
     desc:'Akışı bozmadan koşmaya dayalı birinci şahıs parkur oyunu: duvar koşusu, duvardan sekme, kayma ve kenarlara tırmanma. Neon Izgara\'dan Fırtına Kulesi\'ne sekiz bölüm, gizli kristaller, madalyalar, en iyi koşunun hayaleti ve arkadaşlarınla 8 kişilik gerçek zamanlı yarış.',
     chips:['Three.js','Parkur','Çok oyunculu'], file:'projeler/zenit.html' },
+  { title:'Superliminal', accent:'#7fe3ff', plat:'Java · Minecraft', feats:['Zorunlu perspektif fiziği','Tut, büyüt, küçült','Havada sabitleme'], cat:'Minecraft Forge Modu', ver:'v1.1.0', draw:'superliminal', mod:true, panel:'pl-superliminal', isNew:'Yeni',
+    desc:'Superliminal oyunundaki zorunlu perspektif fiziği Minecraft\'ta: bir bloğu tut, uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.',
+    chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/superliminal/superliminal-1.1.0.jar' },
+  { title:'gatitles', accent:'#ffd23f', plat:'Windows', feats:['Gerçek zamanlı altyazı çevirisi','%0 GPU, ~30 MB RAM','Hile korumalı oyunlarda güvenli'], cat:'Oyun Altyazı Çevirici', ver:'1.0', draw:'gatitles', app:true, panel:'pl-gatitles', dlName:'.exe indir', isNew:'Yeni',
+    desc:'Oyunlardaki İngilizce altyazıları ekrandan okuyup anında Türkçeye çeviren ve orijinalin üstüne yazan Windows uygulaması. Oyuna hiçbir şey enjekte etmez; yazı tipi, renk ve animasyonlarıyla tamamen özelleştirilebilir.',
+    chips:['C#','Win32','OCR'], file:'projeler/gatitles/gatitles.exe' },
+  { title:'Emo', accent:'#9b7bff', plat:'Android', feats:['Türkçe sesli komut','WhatsApp ve Instagram','Kişiler telefonda kalır'], cat:'Sesli Mesaj Asistanı', ver:'1.0', draw:'emo', app:true, panel:'pl-emo', dlName:'APK indir', isNew:'Yeni',
+    desc:'"WhatsApp\'tan Ahmet\'e akşam geliyorum yaz" de, gerisini Emo halletsin. Türkçe ekleri ve takma adları anlayan, sese duyarlı aurora animasyonuyla açılan, boştayken hiç pil harcamayan bir Android asistanı.',
+    chips:['Kotlin','Compose','AGSL'], file:'projeler/emo/Emo.apk' },
+  { title:'Klima Kontrol', accent:'#5ad1ff', plat:'Android', feats:['Mitsubishi IR protokolü','ESP8266 Wi-Fi köprüsü','Haftalık program'], cat:'Akıllı Ev · Android', ver:'v4.0', draw:'klima', app:true, panel:'pl-klima', dlName:'APK indir', isNew:'Yeni',
+    desc:'Mitsubishi Electric MSZ-AP25VG klima için Android kumanda. Bütün modlar, 0,5 °C hassasiyet, panjurlar ve haftalık program; telefonun IR vericisiyle ya da kendi yazdığım ESP8266 Wi-Fi köprüsüyle çalışır.',
+    chips:['Kotlin','Compose','ESP8266'], file:'projeler/klima-kontrol/Klima-Kontrol-v4.0.apk' },
+  { title:'Instalerry', accent:'#ff5a8a', plat:'Android', feats:['Galerin Reels gibi','Çift dokun, beğen','Albüm ve süre filtreleri'], cat:'Video Oynatıcı · Android', ver:'1.0', draw:'instalerry', app:true, panel:'pl-instalerry', dlName:'APK indir', isNew:'Yeni',
+    desc:'Telefonundaki videoları Reels gibi dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Albüm, süre ve sıralama filtreleri; internet gerekmez.',
+    chips:['Kotlin','Compose','Media3'], file:'projeler/instalerry/Instalerry.apk' },
   { title:'Pardux', accent:'#c8ff4d', plat:'Windows', feats:['Dinamik ada','"Hey Pardux" sesli komut','Çevrimdışı ses tanıma'], cat:'Masaüstü Asistanı', ver:'1.0', draw:'pardux', app:true,
     desc:'Alt+Space ile açılan, Türkçe komut anlayan Windows asistanı. Ekranın üstünde dinamik ada olarak yaşar: müzik, hatırlatıcı, hava, döviz, WhatsApp mesajı ve "Hey Pardux" sesli komutları.',
     chips:['C#','WPF','Whisper','Vosk'], file:'https://github.com/Tyrstana/Tyrstana.github.io/releases/download/pardux-v1.0/Pardux.zip',
@@ -1243,7 +1322,7 @@ const PROJECTS = [
   { title:'Küllerin Saltanatı', accent:'#ff7a3d', plat:'PC · Mobil', feats:['Arkadaşlarınla co-op','Üç yeni bölge ve boss','Kilitlenmeli dövüş ve büyüler'], cat:'Açık Dünya RPG', ver:'Final 3', draw:'fantasy',
     desc:'Ebedi gecenin altında birinci şahıs dark fantasy dünyası, artık arkadaşlarınla birlikte oynanabiliyor. Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu bölgeleri, üç yeni boss, sis kapılı arenalar, hedefe kilitlenme ve infaz, büyü kitabı, Kayıp Sayfalar ve gizli bir son.',
     chips:['Three.js','RPG','Co-op'], file:'projeler/kullerin-saltanati.html' },
-  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['35 paralel evren','Arkadaşlarınla çevrim içi','Mega Tohum avı'], cat:'Keşif Oyunu', ver:'Update 8', draw:'portal', isNew:true,
+  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['35 paralel evren','Arkadaşlarınla çevrim içi','Mega Tohum avı'], cat:'Keşif Oyunu', ver:'Update 8', draw:'portal',
     desc:'Rick Sanchez\'in portal silahını al ve 35 paralel evren arasında zıpla; artık arkadaşlarınla birlikte. Jerryboree, Boyutlar Arası Gümrük, Kuş Dünyası, Dişli Dünyası, Gazorpazorp ve Ölü AVM gibi yeni evrenler, kalabalık sokaklar, her evrende saklı Mega Tohumlar ve bolca kaos.',
     chips:['Three.js','Çok oyunculu','Shader'], file:'projeler/portal-silahi.html' },
 ];
@@ -1260,7 +1339,9 @@ PROJECTS.forEach((p, i) => {
   const alt = p.mod
     ? `<a class="alt" href="${encodeURI(p.file)}" download data-cursor="link">.jar indir</a>`
     : p.app
-      ? `<a class="alt" href="${p.source}" target="_blank" rel="noopener" data-cursor="link">Kaynak kod ↗</a>`
+      ? (p.source
+        ? `<a class="alt" href="${p.source}" target="_blank" rel="noopener" data-cursor="link">Kaynak kod ↗</a>`
+        : `<a class="alt" href="${encodeURI(p.file)}" download data-cursor="link">${p.dlName || 'İndir'}</a>`)
       : `<a class="alt" href="${encodeURI(p.file)}" target="_blank" rel="noopener" data-cursor="link">Yeni sekme ↗</a>`;
   const badge = p.isNew ? `<span class="card-new">${p.isNew === true ? 'Güncellendi' : p.isNew}</span>` : '';
   a.innerHTML = `
@@ -1328,9 +1409,15 @@ const LOG = [
   ['18 Kas', ['Kişisel site — Update 24']],
   ['19 Kas', ['Aetheria — Update 2', 'Skin Stealer — v7.2.0', 'Kişisel site — Update 25']],
   ['20 Kas', ['Skin Stealer — v7.3.0, v7.4.0, v7.5.0', 'Aero Drift — Güncelleme 6', 'Kişisel site — Update 26, 27']],
-  ['21 Kas', ['Skin Stealer — v8.0.0', 'Portal Silahı — Update 8', 'Kişisel site — Update 28']]
+  ['21 Kas', ['Skin Stealer — v8.0.0', 'Portal Silahı — Update 8', 'Kişisel site — Update 28']],
+  ['22 Kas', ['Superliminal — 1.1.0', 'Klima Kontrol — v2.0', 'Emo — ilk sürüm']],
+  ['23 Kas', []],
+  ['24 Kas', []],
+  ['25 Kas', ['Klima Kontrol — v3.0', 'Instalerry — ilk sürüm']],
+  ['26 Kas', ['gatitles — ilk sürüm', 'Klima Kontrol — v4.0']],
+  ['27 Kas', ['Kişisel site — Update 29']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 1];
 const logChart = $('#logChart'), logDays = $('#logDays');
 const maxC = Math.max(...LOG_COUNTS);
 LOG.forEach(([day, items], i) => {
@@ -1854,6 +1941,207 @@ const DRAW = {
     x.textAlign = 'left';
     const tricks = ['DUVAR KOŞUSU', 'KAYMA', 'DUVARDAN SEK', 'ZIPLA'], tk = tricks[Math.floor(t / 1.6) % 4], fade = 1 - ((t / 1.6) % 1);
     x.globalAlpha = Math.min(1, fade * 2); x.fillStyle = '#3ef6ff'; x.font = `700 ${9 * s}px "JetBrains Mono"`; x.fillText(tk + '  ×' + (2 + Math.floor(t / 1.6) % 5), jx - 10 * s, jy - 40 * s); x.globalAlpha = 1;
+  },
+
+  /* ---------- Superliminal: a held cube that grows and shrinks with perspective ---------- */
+  superliminal(x, w, h, t, s, st) {
+    x.drawImage(layer(st, 'slroom', w, h, (g, W, H) => {
+      const hz = H * .5, vx = W * .5;
+      const wall = g.createLinearGradient(0, 0, 0, hz); wall.addColorStop(0, '#f4f1ea'); wall.addColorStop(1, '#dcd7cc');
+      g.fillStyle = wall; g.fillRect(0, 0, W, hz);
+      // checker floor in one-point perspective
+      for (let r = 0; r < 14; r++) {
+        const z0 = r / 14, z1 = (r + 1) / 14, y0 = hz + (H - hz) * z0 * z0, y1 = hz + (H - hz) * z1 * z1;
+        for (let c = -10; c < 10; c++) {
+          const xa0 = vx + c * W * .09 * (z0 * z0 * 4 + .02), xb0 = vx + (c + 1) * W * .09 * (z0 * z0 * 4 + .02);
+          const xa1 = vx + c * W * .09 * (z1 * z1 * 4 + .02), xb1 = vx + (c + 1) * W * .09 * (z1 * z1 * 4 + .02);
+          g.fillStyle = (r + c) % 2 ? '#2c2c34' : '#e9e6df';
+          g.beginPath(); g.moveTo(xa0, y0); g.lineTo(xb0, y0); g.lineTo(xb1, y1); g.lineTo(xa1, y1); g.closePath(); g.fill();
+        }
+      }
+      // EXIT arch at the back
+      const ax = vx + W * .16, ay = hz, aw = W * .07, ah = H * .2;
+      g.fillStyle = '#c9c3b6'; g.fillRect(ax - aw / 2, ay - ah, aw, ah);
+      g.fillStyle = '#1a1a22'; g.fillRect(ax - aw * .32, ay - ah * .8, aw * .64, ah * .8);
+      g.fillStyle = '#3cd070'; g.fillRect(ax - aw * .4, ay - ah - 9 * s, aw * .8, 7 * s);
+      g.fillStyle = '#fff'; g.font = `700 ${5.5 * s}px "JetBrains Mono"`; g.textAlign = 'center'; g.fillText('EXIT', ax, ay - ah - 3.5 * s); g.textAlign = 'left';
+    }), 0, 0);
+    // the held cube: grows as the "camera" looks further away, then shrinks back
+    const k = .5 - .5 * Math.cos(t * .7), cx = w * mix(.36, .56, k), cy = h * mix(.42, .5, k), size = mix(18, 120, k * k) * s;
+    // landing footprint and guide lines
+    x.strokeStyle = 'rgba(80,200,255,.6)'; x.lineWidth = 1 * s; x.setLineDash([3 * s, 3 * s]);
+    const fy = h * mix(.66, .92, k);
+    x.beginPath(); x.ellipse(cx, fy, size * .55, size * .12, 0, 0, 7); x.stroke();
+    x.beginPath(); x.moveTo(cx - size / 2, cy + size / 2); x.lineTo(cx - size * .55, fy); x.moveTo(cx + size / 2, cy + size / 2); x.lineTo(cx + size * .55, fy); x.stroke(); x.setLineDash([]);
+    // cube (two faces + top)
+    const d = size * .28;
+    x.fillStyle = '#ff8a5c'; x.fillRect(cx - size / 2, cy - size / 2, size, size);
+    x.fillStyle = '#e0643a'; x.beginPath(); x.moveTo(cx + size / 2, cy - size / 2); x.lineTo(cx + size / 2 + d, cy - size / 2 - d); x.lineTo(cx + size / 2 + d, cy + size / 2 - d); x.lineTo(cx + size / 2, cy + size / 2); x.closePath(); x.fill();
+    x.fillStyle = '#ffb08f'; x.beginPath(); x.moveTo(cx - size / 2, cy - size / 2); x.lineTo(cx - size / 2 + d, cy - size / 2 - d); x.lineTo(cx + size / 2 + d, cy - size / 2 - d); x.lineTo(cx + size / 2, cy - size / 2); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(120,230,255,.9)'; x.lineWidth = 1.4 * s; x.strokeRect(cx - size / 2, cy - size / 2, size, size);
+    // crosshair
+    x.strokeStyle = 'rgba(20,20,30,.8)'; x.lineWidth = 1.2 * s;
+    x.beginPath(); x.moveTo(w * .5 - 5 * s, h * .45); x.lineTo(w * .5 + 5 * s, h * .45); x.moveTo(w * .5, h * .45 - 5 * s); x.lineTo(w * .5, h * .45 + 5 * s); x.stroke();
+    // HUD pill with logarithmic scale bar
+    const px = w * .1, py = h - 34 * s, pw = w * .42;
+    x.fillStyle = 'rgba(20,22,30,.78)'; rrect(x, px, py, pw, 22 * s, 11 * s); x.fill();
+    x.fillStyle = '#9fe8ff'; x.font = `600 ${8 * s}px "JetBrains Mono"`; x.fillText(`${mix(.3, 6, k * k).toFixed(2)}x`, px + 10 * s, py + 14 * s);
+    x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(px + 50 * s, py + 10 * s, pw - 62 * s, 2.5 * s);
+    x.fillStyle = '#7fe3ff'; x.fillRect(px + 50 * s, py + 10 * s, (pw - 62 * s) * k, 2.5 * s);
+    x.fillStyle = 'rgba(20,20,30,.85)'; x.font = `800 ${15 * s}px Syne`; x.fillText('SUPERLIMINAL', w * .1, 28 * s);
+    x.fillStyle = 'rgba(20,20,30,.55)'; x.font = `400 ${7.5 * s}px "JetBrains Mono"`; x.fillText('ALGI GERÇEKTİR · [P] MOD', w * .1, 40 * s);
+  },
+
+  /* ---------- gatitles: an English game subtitle translated into Turkish on top ---------- */
+  gatitles(x, w, h, t, s, st) {
+    x.drawImage(layer(st, 'gtscene', w, h, (g, W, H) => {
+      const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#1d2a3a'); sky.addColorStop(.6, '#4a3a4a'); sky.addColorStop(1, '#141018');
+      g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      const R = seeded(52);
+      g.fillStyle = '#0d0c12';
+      for (let i = 0; i < 9; i++) { const bx = R() * W, bw = (20 + R() * 50) * s, bh = H * (.2 + R() * .35); g.fillRect(bx, H * .72 - bh, bw, bh + H); }
+      g.fillStyle = '#0a0a0e'; g.fillRect(0, H * .72, W, H);
+      // two silhouettes talking
+      [[.36, 1], [.62, -1]].forEach(([fx, dir]) => {
+        const X = W * fx, Y = H * .72;
+        g.fillStyle = '#050508'; g.beginPath(); g.arc(X, Y - 46 * s, 8 * s, 0, 7); g.fill();
+        g.fillRect(X - 9 * s, Y - 38 * s, 18 * s, 38 * s);
+      });
+      const lamp = g.createRadialGradient(W * .5, H * .3, 0, W * .5, H * .3, W * .4); lamp.addColorStop(0, 'rgba(255,190,120,.25)'); lamp.addColorStop(1, 'rgba(255,190,120,0)');
+      g.fillStyle = lamp; g.fillRect(0, 0, W, H);
+    }), 0, 0);
+    const lines = [['Elena', "We can't stay here. They're coming.", 'Burada kalamayız. Geliyorlar.'], ['Marcus', 'Then we run. Now.', 'O zaman kaçarız. Hemen.'], ['Elena', 'Do you trust me?', 'Bana güveniyor musun?']];
+    const cyc = 4.2, i = Math.floor(t / cyc) % lines.length, ph = (t % cyc) / cyc, [who, en, tr] = lines[i];
+    // original subtitle (bottom)
+    x.textAlign = 'center';
+    x.font = `500 ${9 * s}px Manrope`; x.fillStyle = 'rgba(255,255,255,.55)';
+    x.fillText(`${who}: ${en}`, w * .5, h * .9);
+    // scan line sweeping the subtitle area when a new line appears
+    if (ph < .18) { const sy = h * .86 + (ph / .18) * h * .06; x.fillStyle = 'rgba(255,210,63,.6)'; x.fillRect(w * .18, sy, w * .64, 1.2 * s); }
+    // Turkish overlay with a fade + slide
+    const a = Math.min(1, Math.max(0, (ph - .15) / .12)) * Math.min(1, (1 - ph) / .1);
+    const bw = Math.min(w * .78, (tr.length + who.length) * 6.2 * s + 30 * s);
+    x.globalAlpha = a; x.fillStyle = 'rgba(0,0,0,.62)'; rrect(x, w * .5 - bw / 2, h * .73 - 4 * s * (1 - a), bw, 22 * s, 6 * s); x.fill();
+    x.font = `700 ${10.5 * s}px Manrope`; x.fillStyle = '#ffd23f'; const wn = who + ': ';
+    const tw = x.measureText(wn + tr).width, x0 = w * .5 - tw / 2; x.textAlign = 'left';
+    x.fillText(wn, x0, h * .73 + 15 * s - 4 * s * (1 - a)); x.fillStyle = '#fff'; x.fillText(tr, x0 + x.measureText(wn).width, h * .73 + 15 * s - 4 * s * (1 - a));
+    x.globalAlpha = 1;
+    // corner HUD
+    x.fillStyle = '#ffd23f'; x.font = `800 ${15 * s}px Syne`; x.fillText('gatitles', w * .1, 28 * s);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 ${7.5 * s}px "JetBrains Mono"`; x.fillText('EN → TR · OCR 11 ms · GPU %0', w * .1, 40 * s);
+    x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('F8 ● AKTİF', w * .9, 28 * s); x.textAlign = 'left';
+  },
+
+  /* ---------- Emo: voice message assistant card with an aurora wave ---------- */
+  emo(x, w, h, t, s, st) {
+    const bg = x.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#0c0b16'); bg.addColorStop(1, '#16112a');
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    // phone
+    const pw = Math.min(w * .34, h * .5), ph = pw * 1.9, px = w * .5 - pw / 2, py = h * .08;
+    x.fillStyle = '#05050a'; rrect(x, px - 4 * s, py - 4 * s, pw + 8 * s, ph + 8 * s, 18 * s); x.fill();
+    x.save(); rrect(x, px, py, pw, ph, 15 * s); x.clip();
+    x.fillStyle = '#111018'; x.fillRect(px, py, pw, ph);
+    // home screen hint icons
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = 'rgba(255,255,255,.07)'; rrect(x, px + 10 * s + c * (pw - 20 * s) / 4, py + 22 * s + r * 26 * s, 16 * s, 16 * s, 5 * s); x.fill(); }
+    // aurora wave at the bottom, reacting to "voice"
+    x.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 3; k++) {
+      x.beginPath(); x.moveTo(px, py + ph);
+      for (let i = 0; i <= 24; i++) {
+        const X = px + pw * i / 24, amp = (8 + 10 * Math.abs(Math.sin(t * 3 + k))) * s;
+        x.lineTo(X, py + ph * .62 - Math.sin(i * .5 + t * (2 + k) + k * 2) * amp - k * 6 * s);
+      }
+      x.lineTo(px + pw, py + ph); x.closePath();
+      x.fillStyle = ['rgba(155,123,255,.35)', 'rgba(80,200,255,.28)', 'rgba(255,110,190,.22)'][k]; x.fill();
+    }
+    x.globalCompositeOperation = 'source-over';
+    // assistant card with typed transcript and countdown
+    const cy = py + ph * .66, cw = pw - 16 * s;
+    x.fillStyle = 'rgba(18,16,28,.92)'; rrect(x, px + 8 * s, cy, cw, ph * .3, 12 * s); x.fill();
+    const full = "WhatsApp'tan Ahmet'e akşam geliyorum yaz", n = Math.min(full.length, Math.floor((t % 7) * 12));
+    x.fillStyle = '#fff'; x.font = `600 ${7 * s}px Manrope`;
+    const words = full.slice(0, n).split(' '); let line = '', ly = cy + 14 * s;
+    words.forEach(wd => { const tst = line ? line + ' ' + wd : wd; if (x.measureText(tst).width > cw - 14 * s) { x.fillText(line, px + 15 * s, ly); line = wd; ly += 10 * s; } else line = tst; });
+    x.fillText(line, px + 15 * s, ly);
+    if (n === full.length) {
+      const cd = Math.max(0, 2 - ((t % 7) - full.length / 12)), sent = cd <= 0;
+      x.fillStyle = sent ? '#3ddc84' : '#9b7bff'; x.font = `600 ${6.5 * s}px "JetBrains Mono"`;
+      x.fillText(sent ? '✓ Gönderildi' : `Gönderiliyor… ${cd.toFixed(1)} sn`, px + 15 * s, cy + ph * .3 - 9 * s);
+    }
+    x.restore();
+    x.fillStyle = 'rgba(255,255,255,.92)'; x.font = `800 ${20 * s}px Syne`; x.fillText('Emo', w * .1, 32 * s);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `400 ${7.5 * s}px "JetBrains Mono"`; x.fillText('SESLİ MESAJ ASİSTANI', w * .1, 44 * s);
+  },
+
+  /* ---------- Klima Kontrol: AC unit blowing air above a glass temperature dial ---------- */
+  klima(x, w, h, t, s, st) {
+    const bg = x.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0b1018'); bg.addColorStop(1, '#101a26');
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    // wall unit
+    const ux = w * .2, uy = h * .14, uw = w * .6, uh = h * .16;
+    const ug = x.createLinearGradient(0, uy, 0, uy + uh); ug.addColorStop(0, '#f3f5f7'); ug.addColorStop(1, '#c9cfd6');
+    x.fillStyle = ug; rrect(x, ux, uy, uw, uh, 10 * s); x.fill();
+    x.fillStyle = '#9aa4ae'; x.fillRect(ux + 8 * s, uy + uh - 9 * s, uw - 16 * s, 3 * s);
+    x.fillStyle = '#5ad1ff'; x.beginPath(); x.arc(ux + uw - 14 * s, uy + 10 * s, 2 * s, 0, 7); x.fill();
+    // airflow lines (vane swing)
+    const sw = Math.sin(t * .8) * .35;
+    x.strokeStyle = 'rgba(120,210,255,.35)'; x.lineWidth = 1.4 * s; x.lineCap = 'round';
+    for (let i = 0; i < 9; i++) {
+      const sx = ux + uw * (.12 + i * .095), ph = (t * .9 + i * .13) % 1, len = 40 * s;
+      x.globalAlpha = Math.sin(ph * Math.PI) * .9;
+      x.beginPath(); x.moveTo(sx + sw * 10 * s, uy + uh + 4 * s + ph * 30 * s); x.quadraticCurveTo(sx + sw * 30 * s, uy + uh + 20 * s + ph * 30 * s, sx + sw * 50 * s, uy + uh + 4 * s + len + ph * 30 * s); x.stroke();
+    }
+    x.globalAlpha = 1;
+    // glass dial
+    const dx = w * .5, dy = h * .7, r = Math.min(w, h) * .2, temp = 22 + Math.round(Math.sin(t * .35) * 3) * .5;
+    x.fillStyle = 'rgba(255,255,255,.05)'; x.beginPath(); x.arc(dx, dy, r + 10 * s, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 6 * s; x.beginPath(); x.arc(dx, dy, r, Math.PI * .75, Math.PI * 2.25); x.stroke();
+    const kk = (temp - 16) / 15; x.strokeStyle = '#5ad1ff'; x.beginPath(); x.arc(dx, dy, r, Math.PI * .75, Math.PI * (.75 + 1.5 * kk)); x.stroke();
+    x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 ${26 * s}px Syne`; x.fillText(temp.toFixed(1) + '°', dx, dy + 8 * s);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `500 ${7 * s}px "JetBrains Mono"`; x.fillText('SOĞUTMA · FAN 3', dx, dy + 22 * s);
+    x.textAlign = 'left';
+    // IR packet log
+    x.fillStyle = 'rgba(90,209,255,.75)'; x.font = `400 ${6.5 * s}px "JetBrains Mono"`;
+    const hex = ['23 CB 26 01 00 20 08', '0C 30 45 67 00 00 00', '00 10 00 00 00 B9'];
+    hex.forEach((hx, i) => x.fillText(hx, w * .1, h - (12 + (2 - i) * 9) * s));
+    x.fillStyle = 'rgba(255,255,255,.92)'; x.font = `800 ${14 * s}px Syne`; x.fillText('KLİMA KONTROL', w * .1, 22 * s);
+    x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `400 ${7 * s}px "JetBrains Mono"`; x.fillText('MSZ-AP25VG · IR 38 kHz', w * .9, 22 * s); x.textAlign = 'left';
+  },
+
+  /* ---------- Instalerry: gallery videos as a vertical reels feed ---------- */
+  instalerry(x, w, h, t, s, st) {
+    const bg = x.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#1a0b14'); bg.addColorStop(1, '#0b0a14');
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    const pw = Math.min(w * .34, h * .5), ph = pw * 1.9, px = w * .5 - pw / 2, py = h * .08;
+    x.fillStyle = '#05050a'; rrect(x, px - 4 * s, py - 4 * s, pw + 8 * s, ph + 8 * s, 18 * s); x.fill();
+    x.save(); rrect(x, px, py, pw, ph, 15 * s); x.clip();
+    // swipe between "videos": each is a colourful scene
+    const cyc = 3.2, idx = Math.floor(t / cyc), ph2 = (t % cyc) / cyc, slide = ph2 > .85 ? (ph2 - .85) / .15 : 0, e = slide * slide * (3 - 2 * slide);
+    const scenes = [['#ff8a5c', '#ffd36b'], ['#3a7bd5', '#00d2ff'], ['#7b4397', '#dc2430'], ['#11998e', '#38ef7d']];
+    [0, 1].forEach(o => {
+      const [c1, c2] = scenes[(idx + o) % scenes.length], oy = py + (o - e) * ph;
+      const g = x.createLinearGradient(px, oy, px + pw, oy + ph); g.addColorStop(0, c1); g.addColorStop(1, c2);
+      x.fillStyle = g; x.fillRect(px, oy, pw, ph);
+      x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.arc(px + pw * .5, oy + ph * .42 + Math.sin(t * 2 + o) * 6 * s, pw * .22, 0, 7); x.fill();
+      x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(px, oy + ph * .7, pw, ph * .3);
+    });
+    // double-tap heart
+    const hp = (t % cyc) / cyc;
+    if (hp > .3 && hp < .7) {
+      const k = (hp - .3) / .4, sc = k < .2 ? k / .2 * 1.2 : 1.2 - (k - .2) * .3, hx = px + pw * .5, hy = py + ph * .42 - k * 20 * s;
+      x.globalAlpha = 1 - Math.max(0, (k - .6) / .4); x.fillStyle = '#ff3b6b';
+      x.save(); x.translate(hx, hy); x.scale(sc * s * 1.6, sc * s * 1.6);
+      x.beginPath(); x.moveTo(0, 6); x.bezierCurveTo(-12, -2, -6, -12, 0, -5); x.bezierCurveTo(6, -12, 12, -2, 0, 6); x.fill(); x.restore(); x.globalAlpha = 1;
+    }
+    // right action rail + bottom metadata + progress
+    ['♥', '↻', '⤴'].forEach((g, i) => { x.fillStyle = 'rgba(255,255,255,.9)'; x.font = `600 ${11 * s}px Manrope`; x.fillText(g, px + pw - 16 * s, py + ph * .58 + i * 18 * s); });
+    x.fillStyle = '#fff'; x.font = `700 ${7 * s}px Manrope`; x.fillText('Kamera · 12 Kasım', px + 10 * s, py + ph - 20 * s);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 ${6 * s}px Manrope`; x.fillText('0:42 · Karışık', px + 10 * s, py + ph - 11 * s);
+    x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(px, py + ph - 3 * s, pw, 2 * s);
+    x.fillStyle = '#fff'; x.fillRect(px, py + ph - 3 * s, pw * Math.min(1, ph2 / .85), 2 * s);
+    x.restore();
+    x.fillStyle = 'rgba(255,255,255,.92)'; x.font = `800 ${16 * s}px Syne`; x.fillText('Instalerry', w * .1, 30 * s);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `400 ${7.5 * s}px "JetBrains Mono"`; x.fillText('GALERİN, REELS GİBİ', w * .1, 42 * s);
   },
 
   /* ---------- Aero Drift: Frutiger Aero meadow, glass city, floating island ---------- */
@@ -2703,7 +2991,8 @@ function openPlayer(i, ox, oy) {
   $('#plTitle').textContent = p.title;
 
   // games play in the iframe; the mod and the desktop app get an install panel instead
-  const panel = p.mod ? plInstall : p.app ? plApp : null;
+  // each downloadable project can name its own install panel (p.panel); otherwise the original two
+  const panel = p.panel ? document.getElementById(p.panel) : p.mod ? plInstall : p.app ? plApp : null;
   const url = encodeURI(p.file);
   $('#plNew').href = url;
   $('#plNew').style.display = panel ? 'none' : '';
@@ -2712,8 +3001,7 @@ function openPlayer(i, ox, oy) {
   dl.style.display = p.dl === false || p.app ? 'none' : '';
   dl.href = url;
   dl.setAttribute('download', p.file.split('/').pop());
-  plInstall.classList.toggle('show', panel === plInstall);
-  plApp.classList.toggle('show', panel === plApp);
+  $$('.player .install').forEach(el => el.classList.toggle('show', el === panel));
   if (panel) panel.scrollTop = 0;
   plLoad.classList.toggle('done', !!panel);
   if (!panel) { plStage.appendChild(frame); frame.src = url; }
