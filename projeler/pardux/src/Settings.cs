@@ -477,8 +477,39 @@ namespace Pardux
                     else if (k.GetValue("Pardux") != null)
                         k.DeleteValue("Pardux", false);
                 }
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run", true))
+                    if (k != null && k.GetValue("EmoAsistan") != null) k.DeleteValue("EmoAsistan", false);
             }
             catch { }
+            ApplyStartupShortcut();
+        }
+
+        /// <summary>
+        /// Başlangıç klasörüne de "--gizli" kısayolu konur. Bu bilgisayarda Windows, Run kaydı etkin görünse bile Pardux'u açılışta
+        /// hiç başlatmıyordu (kabuk günlüğünde diğer başlangıç uygulamaları var, Pardux yok); Başlangıç klasörü ayrı bir yoldan işlenir.
+        /// İkisi birden çalışırsa ikinci kopya sessizce kapanır (tek kopya kilidi).
+        /// </summary>
+        void ApplyStartupShortcut()
+        {
+            try
+            {
+                string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Pardux.lnk");
+                if (!StartWithWindows) { if (File.Exists(lnk)) File.Delete(lnk); return; }
+                string exe = System.Reflection.Assembly.GetExecutingAssembly().Location;
+                dynamic wsh = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+                if (File.Exists(lnk))
+                {
+                    dynamic cur = wsh.CreateShortcut(lnk);
+                    if (string.Equals((string)cur.TargetPath, exe, StringComparison.OrdinalIgnoreCase) && (string)cur.Arguments == "--gizli") return;
+                }
+                dynamic sc = wsh.CreateShortcut(lnk);
+                sc.TargetPath = exe;
+                sc.Arguments = "--gizli";
+                sc.WorkingDirectory = Path.GetDirectoryName(exe);
+                sc.Description = "Pardux";
+                sc.Save();
+            }
+            catch (Exception ex) { Log("başlangıç kısayolu oluşturulamadı: " + ex.Message); }
         }
 
         static string Indent(string json)

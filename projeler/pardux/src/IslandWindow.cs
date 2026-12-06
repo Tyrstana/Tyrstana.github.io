@@ -40,22 +40,22 @@ namespace Pardux
             return @"
 <Canvas x:Name='Root' " + Theme.Ns + @">
   <Canvas.RenderTransform><TranslateTransform x:Name='Drop'/></Canvas.RenderTransform>
-  <Rectangle x:Name='Shadow' Fill='Black' IsHitTestVisible='False'>
-    <Rectangle.Effect><DropShadowEffect BlurRadius='28' ShadowDepth='8' Direction='270' Opacity='0.45' Color='Black' RenderingBias='Performance'/></Rectangle.Effect>
-  </Rectangle>
+  <Path x:Name='Shadow' Fill='Black' IsHitTestVisible='False'>
+    <Path.Effect><DropShadowEffect BlurRadius='28' ShadowDepth='8' Direction='270' Opacity='0.45' Color='Black' RenderingBias='Performance'/></Path.Effect>
+  </Path>
   <!-- Buzlu cam: panel açılırken arkadaki masaüstünün bulanık görüntüsü (zemin bunun üstünde yarı saydam olur) -->
   <Rectangle x:Name='Glass' IsHitTestVisible='False' Opacity='0' RenderOptions.BitmapScalingMode='Linear'/>
   <!-- Tazelenen cam görüntüsü eskisinin üstünde yumuşakça belirir (saniyelik yenilemede ani sıçrama olmasın) -->
   <Rectangle x:Name='GlassNext' IsHitTestVisible='False' Opacity='0' RenderOptions.BitmapScalingMode='Linear'/>
   <!-- Zemin: normalde siyah; müzik çalarken kapak renginin koyu tonuna bürünür -->
-  <Rectangle x:Name='Bg' Stroke='{DynamicResource IslandEdge}' StrokeThickness='1'>
-    <Rectangle.Fill>
+  <Path x:Name='Bg' Stroke='{DynamicResource IslandEdge}' StrokeThickness='1'>
+    <Path.Fill>
       <LinearGradientBrush StartPoint='0,0' EndPoint='1,0.7'>
         <GradientStop x:Name='TintA' Color='Black' Offset='0'/>
         <GradientStop x:Name='TintB' Color='Black' Offset='1'/>
       </LinearGradientBrush>
-    </Rectangle.Fill>
-  </Rectangle>
+    </Path.Fill>
+  </Path>
   <Canvas x:Name='Stage'>
 
     <!-- Boşta: küçük göz kırpan Pardux yüzü -->
@@ -449,8 +449,8 @@ namespace Pardux
         readonly Controller _c;
         readonly CommandEngine _engine;
         readonly Canvas Root, Stage;
-        readonly Rectangle Shadow, Bg;
-        readonly RectangleGeometry _clip = new RectangleGeometry();
+        readonly Path Shadow, Bg;
+        readonly PathGeometry _clip = new PathGeometry();
         readonly TranslateTransform Drop, PillY;
         readonly Border CArt, CTimer, MArt, AIconBox, CMin;
         readonly Ellipse DotCore;
@@ -511,7 +511,7 @@ namespace Pardux
             Content = root;
             Root = root;
             Func<string, object> f = root.FindName;
-            Stage = (Canvas)f("Stage"); Shadow = (Rectangle)f("Shadow"); Bg = (Rectangle)f("Bg"); Drop = (TranslateTransform)f("Drop");
+            Stage = (Canvas)f("Stage"); Shadow = (Path)f("Shadow"); Bg = (Path)f("Bg"); Drop = (TranslateTransform)f("Drop");
             ViewIdle = (FrameworkElement)f("ViewIdle"); ViewCompact = (FrameworkElement)f("ViewCompact"); ViewAlert = (FrameworkElement)f("ViewAlert");
             TintA = (GradientStop)f("TintA"); TintB = (GradientStop)f("TintB");
             ViewWatch = (FrameworkElement)f("ViewWatch"); Glass = (Rectangle)f("Glass"); GlassNext = (Rectangle)f("GlassNext");
@@ -700,17 +700,54 @@ namespace Pardux
             double w = Math.Max(0, IW), h = Math.Max(0, IH);
             double r = Math.Min(IR, Math.Min(w, h) / 2);
             double left = (WinW - w) / 2;
-            // Üste yapışık stil: şekil ekranın üst kenarının yarıçap kadar üstünden başlar; üst köşeler ekran dışında kalır
-            // ve kare görünür, alt köşeler yuvarlak kalır (çentik görünümü)
-            double top = Attached ? -r : Gap, hh = Attached ? h + r : h;
-            Canvas.SetLeft(Bg, left); Canvas.SetTop(Bg, top);
-            Bg.Width = w; Bg.Height = hh; Bg.RadiusX = r; Bg.RadiusY = r;
-            Canvas.SetLeft(Shadow, left + 2); Canvas.SetTop(Shadow, top + 2);
-            Shadow.Width = Math.Max(0, w - 4); Shadow.Height = Math.Max(0, hh - 4); Shadow.RadiusX = r; Shadow.RadiusY = r;
-            _clip.Rect = new Rect(left, top, w, hh);
-            _clip.RadiusX = r;
-            _clip.RadiusY = r;
+            var fig = Attached ? NotchFigure(left, w, h, r) : PillFigure(left, Gap, w, h, r);
+            _clip.Figures.Clear();
+            _clip.Figures.Add(fig);
+            if (Bg.Data != _clip) { Bg.Data = _clip; Shadow.Data = _clip; }
             PositionBubbles();
+        }
+
+        /// <summary>Üste yapışık stilde adanın yanlarındaki içe kıvrık "omuz"un genişliği (baloncuklar bu kadar dışarıdan başlar).</summary>
+        double _shoulder;
+
+        /// <summary>Yüzen stil: dört köşesi yuvarlak kapsül.</summary>
+        PathFigure PillFigure(double x, double y, double w, double h, double r)
+        {
+            _shoulder = 0;
+            var f = new PathFigure { StartPoint = new Point(x + r, y), IsClosed = true };
+            f.Segments.Add(new LineSegment(new Point(x + w - r, y), true));
+            f.Segments.Add(new ArcSegment(new Point(x + w, y + r), new Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            f.Segments.Add(new LineSegment(new Point(x + w, y + h - r), true));
+            f.Segments.Add(new ArcSegment(new Point(x + w - r, y + h), new Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            f.Segments.Add(new LineSegment(new Point(x + r, y + h), true));
+            f.Segments.Add(new ArcSegment(new Point(x, y + h - r), new Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            f.Segments.Add(new LineSegment(new Point(x, y + r), true));
+            f.Segments.Add(new ArcSegment(new Point(x + r, y), new Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            return f;
+        }
+
+        /// <summary>
+        /// Üste yapışık stil (çentik): ekranın üst kenarından inen damla. Üstte iki yana içe kıvrılarak açılan omuzlar ekranın kenarına
+        /// yumuşakça karışır, altta köşeler yuvarlaktır. Kıvrımlar dairesel yay yerine eğriyle çizilir: kenara geçiş kırılmasız olur.
+        /// </summary>
+        PathFigure NotchFigure(double x, double w, double h, double r)
+        {
+            // Omuz: alçak adada küçük, büyük panelde daha belirgin; alt köşeyle çakışmasın. Yatayda dikeyden uzun: kıvrım ekranın
+            // kenarına uzun ve yumuşak bir eğimle karışır (damla görünümü)
+            double sy = Math.Max(0, Math.Min(Math.Min(11, Math.Max(6, r * 0.6)), h - r)), sx = sy * 1.6;
+            _shoulder = sx;
+            double x1 = x + w, k = 0.45; // k: eğrinin köşeye ne kadar sıkı sarıldığı (0,55 ≈ daire; küçüldükçe daha yumuşak)
+            var f = new PathFigure { StartPoint = new Point(x - sx, -1), IsClosed = true };
+            f.Segments.Add(new LineSegment(new Point(x1 + sx, -1), true));                      // ekranın dışında kalan üst kenar (çizgisi görünmesin)
+            f.Segments.Add(new LineSegment(new Point(x1 + sx, 0), true));
+            f.Segments.Add(new BezierSegment(new Point(x1 + sx * k, 0), new Point(x1, sy * (1 - k)), new Point(x1, sy), true)); // sağ omuz (içe)
+            f.Segments.Add(new LineSegment(new Point(x1, h - r), true));
+            f.Segments.Add(new BezierSegment(new Point(x1, h - r * k), new Point(x1 - r * k, h), new Point(x1 - r, h), true)); // sağ alt köşe
+            f.Segments.Add(new LineSegment(new Point(x + r, h), true));
+            f.Segments.Add(new BezierSegment(new Point(x + r * k, h), new Point(x, h - r * k), new Point(x, h - r), true)); // sol alt köşe
+            f.Segments.Add(new LineSegment(new Point(x, sy), true));
+            f.Segments.Add(new BezierSegment(new Point(x, sy * (1 - k)), new Point(x - sx * k, 0), new Point(x - sx, 0), true)); // sol omuz (içe)
+            return f;
         }
 
         /// <summary>Pencere yüksekliği yalnızca adanın ihtiyacı kadar (saydam katmanın her karede kopyalanan alanı küçük kalsın).</summary>
@@ -1895,7 +1932,7 @@ namespace Pardux
         void PositionBubbles()
         {
             if (_bubbles[0] == null) return;
-            double start = (WinW + IW) / 2, x = start + 7;
+            double start = (WinW + IW) / 2, x = start + 7 + _shoulder; // yapışık stilde ana şeklin omzunun dışından başlar
             double top = Attached ? 0 : Gap;
             bool any = false;
             for (int i = 0; i < MaxBubbles; i++)

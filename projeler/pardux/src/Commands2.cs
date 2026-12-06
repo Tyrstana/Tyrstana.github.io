@@ -22,7 +22,8 @@ namespace Pardux
             "değiştir", "yap", "sus", "dinle", "çalıştır", "aktar", "anlat", "bak", "getir", "ayarla", "sıfırla", "kilitle", "uyut"
         };
 
-        static readonly Regex Fillers = new Regex(@"^(pardux|parduks|hey pardux|hey parduks|lütfen|lutfen|hadi|haydi|bana|acaba|bi|şimdi|simdi)\s+|\s+(lütfen|lutfen|bakalım|bakalim|bi zahmet|hemen|acaba)$",
+        // Baştaki hitap ("Pardux, müzik aç") atılır; ama "pardux ayarları", "pardux kapat" komutun kendisidir
+        static readonly Regex Fillers = new Regex(@"^((hey )?(pardux|parduks)[,!]?(?!\s+(ayar|kapat|çık|cik))|lütfen|lutfen|hadi|haydi|bana|acaba|bi|şimdi|simdi)\s+|\s+(lütfen|lutfen|bakalım|bakalim|bi zahmet|hemen|acaba)$",
                                                   RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         /// <summary>Komutu sadeleştirir: dolgu sözcükleri atılır, fiillerin kibar biçimleri yalın emre çevrilir.</summary>

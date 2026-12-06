@@ -491,6 +491,8 @@ namespace Pardux
             {
                 if (!created)
                 {
+                    // Windows ile ikinci kez başlatıldıysa (Run kaydı ve Başlangıç klasörü) hiçbir şey yapmadan çık
+                    if (args.Any(a => a == "--gizli" || a == "--hidden")) return;
                     // Zaten çalışıyor: mevcut kopyaya "kendini göster" sinyali gönder.
                     Native.AllowSetForegroundWindow(-1);
                     showSignal.Set();

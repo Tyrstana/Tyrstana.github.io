@@ -210,7 +210,7 @@ namespace Pardux
                 string disp = f.Replace("Masaustu", "Masaüstü").Replace("Indirilenler", "İndirilenler").Replace("Muzik", "Müzik");
                 Sys(key + "|" + key + " klasoru", disp + " klasörü", SystemActions.KnownFolder(key), G.Folder, Palette.Folder, () => Shell.Open(SystemActions.KnownFolder(key)));
             }
-            Sys("pardux ayarlari|parduks ayarlari|asistan ayarlari|pardux ayar|asistan ayar|kisayol degistir|api anahtari", "Pardux ayarları", "Kısayol, yapay zekâ, mail, Spotify", G.Settings, Palette.Accent, () => _host.OpenSettings());
+            Sys("pardux ayarlari|parduks ayarlari|pardux ayarlarini ac|parduks ayarlarini ac|pardux ayarlarini|asistan ayarlari|asistan ayarlarini ac|pardux ayar|asistan ayar|kisayol degistir|api anahtari", "Pardux ayarları", "Kısayol, yapay zekâ, mail, Spotify", G.Settings, Palette.Accent, () => _host.OpenSettings());
             Sys("uygulamalari yenile|listeyi yenile|yenile", "Uygulama listesini yenile", "Yeni kurulan uygulamaları bulur", G.Refresh, Palette.Accent, () => { AppIndex.RefreshAsync(); _host.Flash("Uygulama listesi yenileniyor…"); }, false, true);
             Sys("asistani kapat|pardux kapat|parduks kapat|parduxu kapat|parduksu kapat|parduxtan cik|parduksdan cik|asistandan cik", "Pardux'u kapat", "Uygulamadan tamamen çıkar", G.Close, Palette.Danger, () => _host.ExitApp());
         }

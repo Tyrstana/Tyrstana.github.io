@@ -20,14 +20,14 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 27 Kasım 2026 arasında, 45 günde 124 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 6 Aralık 2026 arasında, 54 günde 133 sürüm olarak yayınlandı.
 
 ### Projeler
 
 | Proje | Tür | Platform |
 |---|---|---|
 | **Skin Stealer** | Minecraft 1.20.1 Forge korku modu | Java · Minecraft |
-| **ZENİT** | Çevrim içi yarışlı 3D parkur oyunu | PC |
+| **ZENİT** | Çevrim içi yarışlı 3D parkur oyunu | PC · Mobil |
 | **Superliminal** | Zorunlu perspektif fiziği getiren Minecraft 1.20.1 Forge modu | Java · Minecraft |
 | **gatitles** | Oyun altyazılarını gerçek zamanlı Türkçeye çeviren uygulama | Windows |
 | **Emo** | Türkçe sesli mesaj asistanı | Android |
@@ -41,13 +41,13 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **Küllerin Saltanatı** | Birinci şahıs, co-op oynanabilen açık dünya dark fantasy RPG | PC · Mobil |
 | **Portal Silahı: Çoklu Evren** | 35 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
-- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on iki kabus, Kabusların Efendisi ile final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve üç gizli son: Merdivenin Dibi, Pembe Ev ve Boş Şehir.
-- **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış.
+- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Frutiger Aero ve Playland seviyeleri, 10 renkli M.E.G. kostümü.
+- **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
 - **gatitles:** İngilizce oyun altyazılarını ekrandan okuyup Türkçeye çevirir ve orijinalin üstüne yazar. Windows'un yerel OCR'ı, ~30 MB RAM, %0 GPU; oyuna hiçbir şey enjekte etmez.
 - **Emo:** "WhatsApp'tan Ahmet'e akşam geliyorum yaz" de; Emo mesajı yazıp gönderir. Türkçe ekleri ve takma adları anlar, kişiler yalnızca telefonda tutulur.
-- **Klima Kontrol:** Bütün modlar, 0,5 °C hassasiyet, panjurlar ve haftalık program. Telefonun IR vericisiyle ya da kendi ESP8266 Wi-Fi köprüsüyle gerçek Mitsubishi IR protokolünü gönderir.
-- **Instalerry:** Telefonundaki videoları dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle.
+- **Klima Kontrol:** Bütün modlar, her mod için ayrı sıcaklık hafızası, panjurlar, konfor senaryoları ve haftalık program; dört renk teması. Telefonun IR vericisiyle ya da kendi ESP8266 Wi-Fi köprüsüyle gerçek Mitsubishi IR protokolünü gönderir.
+- **Instalerry:** Telefonundaki videoları dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Gece ışığı gibi göz koruma filtreleri.
 - **Pardux:** Alt+Space ile açılır, ekranın üstünde dinamik ada olarak yaşar. Müzik, hatırlatıcı, hava durumu, döviz, WhatsApp mesajı ve "Hey Pardux" sesli komutları; ses tanıma çevrimdışı çalışır.
 - **Aero Drift:** Çayırlarda süzül, cam bir şehri keşfet; istersen arkadaşlarınla birlikte. Gökkuşağı rayları, Melodi Taşları, fotoğraf safarisi, gece ve gündüz, Aero Plaza AVM, dönme dolap, deniz fenerli sahil, Kristal Vadisi, uçan adalar, monoray ve kendi film müziği.
 - **Backrooms: Kaset #1994:** Bulunmuş bir VHS kasetinden izlenen, floresan ışıklı sonsuz koridorlarda geçen birinci şahıs korku oyunu.
@@ -81,14 +81,14 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and November 27, 2026: 124 releases in 45 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 6, 2026: 133 releases in 54 days.
 
 ### Projects
 
 | Project | Type | Platform |
 |---|---|---|
 | **Skin Stealer** | Horror mod for Minecraft 1.20.1 Forge | Java · Minecraft |
-| **ZENİT** | 3D parkour game with online races | PC |
+| **ZENİT** | 3D parkour game with online races | PC · Mobile |
 | **Superliminal** | Minecraft 1.20.1 Forge mod with forced-perspective physics | Java · Minecraft |
 | **gatitles** | Real-time game subtitle translator into Turkish | Windows |
 | **Emo** | Turkish voice messaging assistant | Android |
@@ -102,13 +102,13 @@ This repository hosts my personal website and the latest version of each project
 | **Küllerin Saltanatı** | First-person open-world dark fantasy RPG with co-op | PC · Mobile |
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 35 universes and online play | PC · Mobile |
 
-- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, twelve nightmares, a final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and three secret endings.
-- **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends.
+- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus the Frutiger Aero and Playland levels and 10 M.E.G. suit costumes.
+- **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Telefonda dokunmatik kontrollerle de oynanır. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
 - **gatitles:** Reads English game subtitles from the screen, translates them into Turkish and draws them over the original. Native Windows OCR, ~30 MB RAM, 0% GPU, no injection into the game.
 - **Emo:** Say "text Ahmet on WhatsApp that I'm coming tonight" in Turkish and Emo writes and sends it. Understands Turkish suffixes and nicknames; contacts stay on the phone.
-- **Klima Kontrol:** Every mode, 0.5 °C steps, vanes and a weekly schedule. Sends the real Mitsubishi IR protocol through the phone's IR blaster or a custom ESP8266 Wi-Fi bridge.
-- **Instalerry:** Watch the videos on your phone in a vertical feed: swipe to skip, double-tap to like, hold for 2x speed.
+- **Klima Kontrol:** Every mode with its own remembered temperature, vanes, comfort scenes, a weekly schedule and four colour themes. Sends the real Mitsubishi IR protocol through the phone's IR blaster or a custom ESP8266 Wi-Fi bridge.
+- **Instalerry:** Watch the videos on your phone in a vertical feed: swipe to skip, double-tap to like, hold for 2x speed. Eye-comfort filters such as a night light.
 - **Pardux:** Opens with Alt+Space and lives at the top of the screen as a dynamic island. Music, reminders, weather, exchange rates, WhatsApp messages and "Hey Pardux" voice commands; speech recognition works offline.
 - **Aero Drift:** Glide over meadows and explore a glass city, alone or online with friends. Rainbow rails, singing stones, a photo safari, day and night, a shopping mall, a Ferris wheel, a beach with a lighthouse, a crystal valley, floating islands, a monorail and an original soundtrack.
 - **Backrooms: Kaset #1994:** A first-person horror game set in endless fluorescent-lit corridors, watched through a found VHS tape.
